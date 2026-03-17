@@ -1,62 +1,111 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Malla Interactiva</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #1a1026;
-      color: white;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Interactiva</title>
 
-    h1 { text-align: center; padding: 20px; }
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1a1026, #2d1b4d);
+  color: white;
+}
 
-    .progreso { text-align: center; margin-bottom: 20px; }
+h1 {
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+}
 
-    .barra { width: 80%; margin: auto; background: #333; border-radius: 20px; overflow: hidden; }
+/* PROGRESO */
+.progreso {
+  text-align: center;
+  margin-bottom: 20px;
+}
 
-    .barra-inner { height: 20px; width: 0%; background: #a855f7; transition: 0.3s; }
+.barra {
+  width: 80%;
+  margin: auto;
+  background: #2a1b3d;
+  border-radius: 20px;
+  overflow: hidden;
+}
 
-    .semestre { margin: 20px; }
+.barra-inner {
+  height: 18px;
+  width: 0%;
+  background: linear-gradient(90deg, #a855f7, #d8b4fe);
+  transition: 0.4s;
+}
 
-    .semestre h2 { color: #c084fc; }
+/* SEMESTRES */
+.semestre {
+  margin: 25px;
+}
 
-    .malla {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 10px;
-    }
+.semestre h2 {
+  color: #d8b4fe;
+  margin-bottom: 10px;
+}
 
-    .ramo {
-      background: #2a1b3d;
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: center;
-      font-size: 13px;
-    }
+/* GRID */
+.malla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
 
-    .ramo.aprobado { background: #a855f7; text-decoration: line-through; }
-    .ramo.bloqueado { background: #444; cursor: not-allowed; opacity: 0.5; }
-  </style>
+/* RAMOS */
+.ramo {
+  background: #2a1b3d;
+  padding: 15px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s;
+  border: 1px solid transparent;
+}
+
+/* HOVER */
+.ramo:hover {
+  transform: scale(1.05);
+  border: 1px solid #a855f7;
+}
+
+/* APROBADO */
+.ramo.aprobado {
+  background: linear-gradient(135deg, #a855f7, #c084fc);
+  text-decoration: line-through;
+  box-shadow: 0 0 10px rgba(168,85,247,0.6);
+}
+
+/* BLOQUEADO */
+.ramo.bloqueado {
+  background: #3a3a3a;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+</style>
 </head>
+
 <body>
 
-<h1>Malla Interactiva AHG</h1>
+<h1>🎓 Mi Malla Interactiva</h1>
 
 <div class="progreso">
   <p>Progreso: <span id="porcentaje">0%</span></p>
-  <div class="barra"><div class="barra-inner" id="barra"></div></div>
+  <div class="barra">
+    <div class="barra-inner" id="barra"></div>
+  </div>
 </div>
 
 <div id="contenedor"></div>
 
 <script>
 const ramos = [
-  // SEMESTRE 1
   { id: "ahg111", nombre: "Administración I", semestre: 1 },
   { id: "ahg112", nombre: "Matemáticas", semestre: 1 },
   { id: "ahg113", nombre: "Intro Restauración", semestre: 1 },
@@ -64,15 +113,13 @@ const ramos = [
   { id: "ahg115", nombre: "Intro Hotelería", semestre: 1 },
   { id: "ahg117", nombre: "Inglés Inicial", semestre: 1 },
 
-  // SEMESTRE 2
   { id: "ahg122", nombre: "Administración II", semestre: 2, req: ["ahg111"] },
   { id: "ahg121", nombre: "Contabilidad", semestre: 2 },
   { id: "ahg124", nombre: "Cocina Institucional", semestre: 2, req: ["ahg113"] },
-  { id: "ahg123", nombre: "Química Alimentos", semestre: 2 },
+  { id: "ahg123", nombre: "Química", semestre: 2 },
   { id: "ahg125", nombre: "Turismo", semestre: 2 },
   { id: "ahg127", nombre: "Inglés I", semestre: 2, req: ["ahg117"] },
 
-  // SEMESTRE 3
   { id: "ahg211", nombre: "Costos", semestre: 3, req: ["ahg121"] },
   { id: "ahg212", nombre: "Gestión Personas", semestre: 3, req: ["ahg122"] },
   { id: "ahg213", nombre: "Economía", semestre: 3 },
@@ -80,32 +127,31 @@ const ramos = [
   { id: "ahg215", nombre: "Alojamientos", semestre: 3 },
   { id: "ahg217", nombre: "Inglés II", semestre: 3, req: ["ahg127"] },
 
-  // SEMESTRE 4
   { id: "ahg221", nombre: "Finanzas", semestre: 4, req: ["ahg211"] },
   { id: "ahg222", nombre: "Marketing", semestre: 4, req: ["ahg212"] },
-  { id: "ahg223", nombre: "Aspectos Legales", semestre: 4 },
+  { id: "ahg223", nombre: "Legales", semestre: 4 },
   { id: "ahg224", nombre: "Cocina Internacional", semestre: 4, req: ["ahg214"] },
   { id: "ahg226", nombre: "Recepción", semestre: 4, req: ["ahg215"] },
   { id: "ahg227", nombre: "Inglés III", semestre: 4, req: ["ahg217"] },
 
-  // SEMESTRE 5
   { id: "ahg311", nombre: "Operaciones", semestre: 5, req: ["ahg221"] },
   { id: "ahg313", nombre: "Enología", semestre: 5 },
   { id: "ahg314", nombre: "Nutrición", semestre: 5, req: ["ahg123"] },
   { id: "ahg315", nombre: "Eventos", semestre: 5 },
   { id: "ahg316", nombre: "Inglés IV", semestre: 5, req: ["ahg227"] },
 
-  // SEMESTRE 6
   { id: "ahg321", nombre: "Gestión AA&BB", semestre: 6, req: ["ahg311"] },
   { id: "ahg322", nombre: "Operaciones Hoteleras", semestre: 6, req: ["ahg311"] },
   { id: "ahg323", nombre: "Pastelería", semestre: 6 },
-  { id: "ahg324", nombre: "Gestión Calidad", semestre: 6 },
+  { id: "ahg324", nombre: "Calidad", semestre: 6 },
   { id: "ahg325", nombre: "Práctica", semestre: 6 }
 ];
 
 const estado = JSON.parse(localStorage.getItem("malla")) || {};
 
-function guardar() { localStorage.setItem("malla", JSON.stringify(estado)); }
+function guardar() {
+  localStorage.setItem("malla", JSON.stringify(estado));
+}
 
 function puede(ramo) {
   if (!ramo.req) return true;
